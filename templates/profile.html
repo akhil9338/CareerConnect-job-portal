@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CareerConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile') }}">My Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <h1>My Profile</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="profile-card">
+
+        <h2>{{ profile['full_name'] }}</h2>
+        <!-- Profile Completion -->
+<h3>Profile Completion</h3>
+
+<h2>{{ profile_completion }}%</h2>
+
+<div class="progress-container">
+    <div class="progress-bar" style="width: {{ profile_completion }}%;"></div>
+</div>
+
+<p>
+    {% if profile_completion == 100 %}
+        Your profile is complete!
+    {% else %}
+        Complete your profile to reach 100%.
+    {% endif %}
+</p>
+
+<hr>
+
+        <p><strong>Email:</strong>
+            {{ profile['email'] }}</p>
+
+        <p><strong>Role:</strong>
+            {{ profile['role'] }}</p>
+
+        <hr>
+
+        <h3>Personal Information</h3>
+
+        <p><strong>Phone:</strong>
+            {{ profile['phone'] or 'Not added' }}</p>
+
+        <p><strong>Location:</strong>
+            {{ profile['location'] or 'Not added' }}</p>
+
+        <h3>Education</h3>
+
+        <p>{{ profile['education'] or 'Not added' }}</p>
+
+        <h3>Technical Skills</h3>
+
+        <p>{{ profile['skills'] or 'Not added' }}</p>
+
+        <h3>Projects</h3>
+
+        <p>{{ profile['projects'] or 'Not added' }}</p>
+
+        <h3>About Me</h3>
+
+        <p>{{ profile['about'] or 'Not added' }}</p>
+
+        <a class="register"
+           href="{{ url_for('edit_profile') }}">
+            Edit Profile
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

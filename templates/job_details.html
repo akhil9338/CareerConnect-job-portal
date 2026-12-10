@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerConnect - Job Details</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">All Jobs</a>
+    </nav>
+</header>
+
+<div class="job-details-container">
+
+    <h1>{{ job.title }}</h1>
+
+    <h3>{{ job.company }}</h3>
+
+    <p><strong>Location:</strong> {{ job.location }}</p>
+
+    <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+
+    <p><strong>Salary:</strong>
+        {{ job.salary or "Not specified" }}
+    </p>
+
+    <p><strong>Required Skills:</strong>
+        {{ job.skills or "Not specified" }}
+    </p>
+
+    <h2>Job Description</h2>
+
+    <p>{{ job.description }}</p>
+
+    <p><strong>Posted By:</strong> {{ job.full_name }}</p>
+<a href="{{ url_for('jobs') }}">Back to Job Listings</a>
+
+<hr>
+
+<h2>Apply for this Job</h2>
+
+<form method="POST"
+      action="{{ url_for('apply_job', job_id=job.id) }}">
+
+    <label>Cover Letter</label>
+
+    <textarea
+        name="cover_letter"
+        rows="6"
+        placeholder="Explain why you are suitable for this job..."></textarea>
+
+    <button type="submit">Submit Application</button>
+
+</form>
+<hr>
+
+<h2>Similar Jobs You May Like</h2>
+
+{% if similar_jobs %}
+
+    {% for similar in similar_jobs %}
+
+        <div class="job-card">
+
+            <h3>{{ similar.title }}</h3>
+
+            <p>
+                <strong>Company:</strong>
+                {{ similar.company }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ similar.location }}
+            </p>
+
+            <p>
+                <strong>Job Type:</strong>
+                {{ similar.job_type }}
+            </p>
+
+            <a href="{{ url_for('job_details',
+                       job_id=similar.id) }}">
+                View Job
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No similar jobs available currently.</p>
+
+{% endif %}
+</div>
+
+</body>
+</html>

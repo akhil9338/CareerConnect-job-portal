@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerConnect - Job Listings</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+    <nav>
+        <a href="{{ url_for('my_applications') }}">
+    My Applications
+</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('post_job') }}">Post a Job</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        
+
+    </nav>
+</header>
+
+<div class="jobs-container">
+
+    <h1>Available Jobs</h1>
+
+    <p>Find your next career opportunity.</p>
+
+    <!-- Search and Filter Form -->
+
+    <div class="job-search-box">
+
+        <form method="GET" action="{{ url_for('jobs') }}">
+
+            <label>Search Job or Company</label>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Python Developer"
+                value="{{ search }}"
+            >
+
+            <label>Location</label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Hyderabad"
+                value="{{ location }}"
+            >
+
+            <label>Job Type</label>
+
+            <select name="job_type">
+
+                <option value="">All Job Types</option>
+
+                <option value="Full-Time"
+                    {% if job_type == "Full-Time" %}selected{% endif %}>
+                    Full-Time
+                </option>
+
+                <option value="Part-Time"
+                    {% if job_type == "Part-Time" %}selected{% endif %}>
+                    Part-Time
+                </option>
+
+                <option value="Internship"
+                    {% if job_type == "Internship" %}selected{% endif %}>
+                    Internship
+                </option>
+
+                <option value="Remote"
+                    {% if job_type == "Remote" %}selected{% endif %}>
+                    Remote
+                </option>
+
+            </select>
+
+            <label>Required Skills</label>
+
+
+            <input
+                type="text"
+                name="skills"
+                placeholder="Python, SQL, Flask"
+                value="{{ skills }}"
+            >
+            <label>Sort Jobs By</label>
+
+<select name="sort">
+    <option value="newest"
+        {% if sort == "newest" %}selected{% endif %}>
+        Newest First
+    </option>
+
+    <option value="oldest"
+        {% if sort == "oldest" %}selected{% endif %}>
+        Oldest First
+    </option>
+
+    <option value="salary_high"
+        {% if sort == "salary_high" %}selected{% endif %}>
+        Highest Salary
+    </option>
+
+    <option value="salary_low"
+        {% if sort == "salary_low" %}selected{% endif %}>
+        Lowest Salary
+    </option>
+</select>
+
+            <button type="submit">Search Jobs</button>
+
+            <a href="{{ url_for('jobs') }}" class="clear-filter">
+                Clear Filters
+            </a>
+
+        </form>
+
+    </div>
+
+    <a class="post-job-link" href="{{ url_for('post_job') }}">
+        + Post a New Job
+    </a>
+
+    <h2>Job Results ({{ jobs|length }})</h2>
+
+    {% if jobs %}
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.title }}</h2>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ job.company }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ job.location }}
+                </p>
+
+                <p>
+                    <strong>Job Type:</strong>
+                    {{ job.job_type }}
+                </p>
+
+                <p>
+                    <strong>Salary:</strong>
+                    {{ job.salary or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Required Skills:</strong>
+                    {{ job.skills or "Not specified" }}
+                </p>
+
+                <a href="{{ url_for('job_details', job_id=job.id) }}">
+                    View Details
+                </a>
+                <form method="POST"
+      action="{{ url_for('save_job', job_id=job.id) }}">
+
+    <button type="submit">
+        ☆ Save Job
+    </button>
+
+</form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>No matching jobs found.</h3>
+
+        <p>Try changing your search or filters.</p>
+
+    {% endif %}
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Career Guidance - CareerConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>CareerConnect</h2>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            My Profile
+        </a>
+
+        <a href="{{ url_for('roadmap') }}">
+            Career Roadmap
+        </a>
+
+        <a href="{{ url_for('guidance') }}">
+            Career Guidance
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="guidance-container">
+
+    <h1>Career Guidance</h1>
+
+    <p class="guidance-intro">
+        Get guidance to build your professional career.
+    </p>
+
+
+    <!-- Career Selection -->
+
+    <form method="GET"
+          action="{{ url_for('guidance') }}">
+
+        <label for="career">
+            Select Your Career
+        </label>
+
+        <select name="career" id="career">
+
+            <option value="Python Full Stack Developer"
+                {% if career == "Python Full Stack Developer" %}selected{% endif %}>
+                Python Full Stack Developer
+            </option>
+
+            <option value="Frontend Developer"
+                {% if career == "Frontend Developer" %}selected{% endif %}>
+                Frontend Developer
+            </option>
+
+            <option value="Backend Developer"
+                {% if career == "Backend Developer" %}selected{% endif %}>
+                Backend Developer
+            </option>
+
+            <option value="Data Analyst"
+                {% if career == "Data Analyst" %}selected{% endif %}>
+                Data Analyst
+            </option>
+
+            <option value="AI/ML Engineer"
+                {% if career == "AI/ML Engineer" %}selected{% endif %}>
+                AI/ML Engineer
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Get Career Guidance
+        </button>
+
+    </form>
+
+
+    <!-- Career Description -->
+
+    <section class="guidance-card">
+
+        <h2>{{ career }}</h2>
+
+        <p>{{ guidance.description }}</p>
+
+        <hr>
+
+
+        <!-- Required Skills -->
+
+        <h3>1. Required Skills</h3>
+
+        <ul>
+
+            {% for skill in guidance.skills %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- Learning Recommendations -->
+
+        <h3>2. What Should You Learn?</h3>
+
+        <ul>
+
+            {% for item in guidance.learning %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- Project Recommendations -->
+
+        <h3>3. Recommended Projects</h3>
+
+        <ul>
+
+            {% for project in guidance.projects %}
+
+                <li>{{ project }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- Interview Preparation -->
+
+        <h3>4. Interview Preparation</h3>
+
+        <ul>
+
+            {% for question in guidance.interview %}
+
+                <li>{{ question }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- Job Preparation -->
+
+        <h3>5. Job Preparation Tips</h3>
+
+        <ul>
+
+            {% for tip in guidance.job_tips %}
+
+                <li>{{ tip }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

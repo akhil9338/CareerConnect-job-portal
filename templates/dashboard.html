@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerConnect Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/users">Users</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Welcome to CareerConnect!</h1>
+
+    <p>
+        Logged in as:
+        <strong>{{ session.get('role') }}</strong>
+    </p>
+    <p>
+        EMPLOYER TEST:{{session.get('role','').strip().lower()=='employer'}}
+    </p>
+
+    <p>Your career journey starts here.</p>
+
+    <div class="dashboard-cards">
+
+        <!-- My Profile -->
+        <div class="dashboard-card">
+            <h2>My Profile</h2>
+            <p>Manage your personal information.</p>
+
+            <a href="{{ url_for('profile') }}">
+                View My Profile
+            </a>
+        </div>
+
+        <!-- Career Roadmap -->
+        <div class="dashboard-card">
+            <h2>Career Roadmap</h2>
+            <p>Explore your career opportunities.</p>
+
+            <a href="{{ url_for('roadmap') }}">
+                Explore Career Roadmap
+            </a>
+        </div>
+
+        <!-- Registered Users: Admin Only -->
+        {% if session.get("role", "").strip().lower() == "admin" %}
+
+        <div class="dashboard-card">
+            <h2>Registered Users</h2>
+            <p>View registered members.</p>
+
+            <a href="{{ url_for('users') }}">
+                View Users
+            </a>
+        </div>
+
+        {% endif %}
+
+        <!-- Career Guidance -->
+        <div class="dashboard-card">
+            <h3>Career Guidance</h3>
+
+            <p>
+                Get professional career advice
+                and job preparation tips.
+            </p>
+
+            <a href="{{ url_for('guidance') }}">
+                Get Career Guidance
+            </a>
+        </div>
+
+        <!-- Job Listings -->
+        <div class="dashboard-card">
+            <h3>Job Listings</h3>
+
+            <p>
+                Explore available jobs and find new career opportunities.
+            </p>
+
+            <a href="{{ url_for('jobs') }}">
+                Explore Jobs
+            </a>
+        </div>
+
+        <!-- My Applications -->
+        <div class="dashboard-card">
+            <h3>My Applications</h3>
+
+            <p>
+                View your submitted job applications and track their status.
+            </p>
+
+            <a href="{{ url_for('my_applications') }}">
+                View Applications
+            </a>
+        </div>
+        <!-- Application Statistics -->
+<div class="dashboard-card">
+    <h3>Application Statistics</h3>
+
+    <p>Total Applications</p>
+    <h2>{{ application_stats.total or 0 }}</h2>
+
+    <p>Pending Applications</p>
+    <h2>{{ application_stats.pending or 0 }}</h2>
+
+    <p>Accepted Applications</p>
+    <h2>{{ application_stats.accepted or 0 }}</h2>
+
+    <p>Rejected Applications</p>
+    <h2>{{ application_stats.rejected or 0 }}</h2>
+</div>
+
+        <!-- Employer Dashboard -->
+        {% if session.get("role", "").strip().lower() == "employer" %}
+        
+
+        <div class="dashboard-card">
+            <h3>Employer Dashboard</h3>
+
+            <p>
+                Manage posted jobs and review applications from candidates.
+            </p>
+
+            <a href="{{ url_for('employer_dashboard') }}">
+                Manage Applications
+            </a>
+        </div>
+
+        {% endif %}
+
+        <!-- Admin Dashboard -->
+        {% if session.get("role", "").strip().lower() == "admin" %}
+
+        <div class="dashboard-card">
+            <h3>Admin Dashboard</h3>
+
+            <p>Monitor users, jobs and applications.</p>
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Open Admin Dashboard
+            </a>
+
+        </div>
+
+    
+        {% endif %}
+
+<!-- My Notifications -->
+<div class="dashboard-card">
+
+    <h3>My Notifications</h3>
+
+    <p>Check updates about your job applications.</p>
+
+    <h2>{{ unread_count }} Unread</h2>
+
+    <a href="{{ url_for('notifications') }}">
+        View Notifications
+    </a>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+    </div>
+
+</section>
+
+</body>
+</html>

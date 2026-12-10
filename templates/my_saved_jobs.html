@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Saved Jobs - CareerConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">All Jobs</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="jobs-container">
+
+    <h1>My Saved Jobs</h1>
+
+    <h2>Total Saved Jobs: {{ saved_jobs|length }}</h2>
+
+    {% if saved_jobs %}
+
+        {% for job in saved_jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.title }}</h2>
+
+                <p><strong>Company:</strong>
+                    {{ job.company }}</p>
+
+                <p><strong>Location:</strong>
+                    {{ job.location }}</p>
+
+                <p><strong>Job Type:</strong>
+                    {{ job.job_type }}</p>
+
+                <p><strong>Salary:</strong>
+                    {{ job.salary or "Not specified" }}</p>
+
+                <p><strong>Skills:</strong>
+                    {{ job.skills or "Not specified" }}</p>
+
+                <a href="{{ url_for('job_details', job_id=job.id) }}">
+                    View Details
+                </a>
+                <form method="POST"
+      action="{{ url_for('remove_saved_job', saved_id=job.saved_id) }}">
+
+    <button type="submit"
+            onclick="return confirm('Are you sure you want to remove this saved job?')">
+        Remove Saved Job
+    </button>
+
+</form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>You have not saved any jobs yet.</h3>
+
+        <a href="{{ url_for('jobs') }}">Browse Jobs</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

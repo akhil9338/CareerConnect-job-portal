@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerConnect - Employer Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect Employer</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">All Jobs</a>
+        <a href="{{ url_for('post_job') }}">Post Job</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Employer Dashboard</h1>
+
+    <p>Welcome, {{ session.get('full_name', 'Employer') }}!</p>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>My Posted Jobs</h2>
+
+    {% if jobs %}
+
+        {% for job in jobs %}
+
+            <div class="dashboard-card">
+
+                <h3>{{ job.title }}</h3>
+
+                <p><strong>Company:</strong> {{ job.company }}</p>
+
+                <p><strong>Location:</strong> {{ job.location }}</p>
+
+                <p>
+                    <strong>Total Applications:</strong>
+                    {{ job.total_applications }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not posted any jobs yet.</p>
+
+    {% endif %}
+
+
+    <h2>Manage Applications</h2>
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <div class="dashboard-card">
+
+                <h3>{{ application.title }}</h3>
+
+                <p>
+                    <strong>Candidate:</strong>
+                    {{ application.full_name }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ application.email }}
+                </p>
+
+                <p>
+                    <strong>Cover Letter:</strong>
+                    {{ application.cover_letter }}
+                </p>
+
+                <p>
+                    <strong>Applied On:</strong>
+                    {{ application.applied_at }}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    {{ application.status }}
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('update_application',
+                      application_id=application.application_id) }}">
+
+                    <label>Update Application Status:</label>
+
+                    <select name="status" required>
+
+                        <option value="Pending"
+                            {% if application.status == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Accepted"
+                            {% if application.status == 'Accepted' %}selected{% endif %}>
+                            Accepted
+                        </option>
+
+                        <option value="Rejected"
+                            {% if application.status == 'Rejected' %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        Update Status
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No applications received yet.</p>
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerConnect - Post a Job</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">View Jobs</a>
+    </nav>
+</header>
+
+<div class="post-job-container">
+
+    <h1>Post a New Job</h1>
+    <p>Enter the job information below.</p>
+
+    <form method="POST">
+
+        <label>Job Title *</label>
+        <input type="text" name="title"
+               placeholder="Python Developer" required>
+
+        <label>Company Name *</label>
+        <input type="text" name="company"
+               placeholder="ABC Technologies" required>
+
+        <label>Location *</label>
+        <input type="text" name="location"
+               placeholder="Hyderabad" required>
+
+        <label>Job Type *</label>
+        <select name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+        </select>
+
+        <label>Salary</label>
+        <input type="text" name="salary"
+               placeholder="₹3 LPA - ₹5 LPA">
+
+        <label>Required Skills</label>
+        <input type="text" name="skills"
+               placeholder="Python, Flask, SQL, HTML">
+
+        <label>Job Description *</label>
+        <textarea name="description"
+                  rows="6"
+                  placeholder="Enter job responsibilities and requirements"
+                  required></textarea>
+
+        <button type="submit">Post Job</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

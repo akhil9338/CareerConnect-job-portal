@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap - CareerConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('profile') }}">My Profile</a>
+
+        <a href="{{ url_for('roadmap') }}">Career Roadmap</a>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+</header>
+
+<main class="roadmap-container">
+
+    <h1>Career Roadmap</h1>
+
+    <p class="roadmap-intro">
+        Choose your dream career and follow your learning path.
+    </p>
+
+    <!-- Career Selection -->
+
+    <form method="GET" action="{{ url_for('roadmap') }}">
+
+        <label for="career">Choose Your Career</label>
+
+        <select name="career" id="career">
+
+            <option value="Python Full Stack Developer"
+                {% if career == "Python Full Stack Developer" %}selected{% endif %}>
+                Python Full Stack Developer
+            </option>
+
+            <option value="Frontend Developer"
+                {% if career == "Frontend Developer" %}selected{% endif %}>
+                Frontend Developer
+            </option>
+
+            <option value="Backend Developer"
+                {% if career == "Backend Developer" %}selected{% endif %}>
+                Backend Developer
+            </option>
+
+            <option value="Data Analyst"
+                {% if career == "Data Analyst" %}selected{% endif %}>
+                Data Analyst
+            </option>
+
+            <option value="AI/ML Engineer"
+                {% if career == "AI/ML Engineer" %}selected{% endif %}>
+                AI/ML Engineer
+            </option>
+
+        </select>
+
+        <button type="submit">View Roadmap</button>
+
+    </form>
+
+    <!-- Selected Career -->
+
+    <section class="roadmap-card">
+
+        <h2>{{ career }}</h2>
+
+        <p>{{ roadmap.description }}</p>
+
+        <hr>
+
+        <!-- Skills -->
+
+        <h3>1. Required Technical Skills</h3>
+
+        <ul>
+            {% for skill in roadmap.skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <!-- Projects -->
+
+        <h3>2. Recommended Projects</h3>
+
+        <ul>
+            {% for project in roadmap.projects %}
+                <li>{{ project }}</li>
+            {% endfor %}
+        </ul>
+
+        <!-- Interview -->
+
+        <h3>3. Interview Preparation</h3>
+
+        <ul>
+            {% for question in roadmap.interview %}
+                <li>{{ question }}</li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+</main>
+
+</body>
+</html>

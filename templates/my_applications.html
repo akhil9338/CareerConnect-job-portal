@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerConnect - My Applications</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">All Jobs</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="applications-container">
+
+    <h1>My Applications</h1>
+
+    <p>Track the jobs you have applied for.</p>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <div class="application-card">
+
+                <h2>{{ application.title }}</h2>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ application.company }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ application.location }}
+                </p>
+
+                <p>
+                    <strong>Job Type:</strong>
+                    {{ application.job_type }}
+                </p>
+
+                <p>
+                    <strong>Application Status:</strong>
+                    {{ application.status }}
+                </p>
+
+                <p>
+                    <strong>Applied On:</strong>
+                    {{ application.applied_at }}
+                </p>
+
+                <h3>My Cover Letter</h3>
+
+                <p>
+                    {{ application.cover_letter or "No cover letter provided." }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>You have not applied for any jobs yet.</h3>
+
+        <a href="{{ url_for('jobs') }}">Explore Jobs</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

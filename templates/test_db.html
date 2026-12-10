@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerConnect Database</title>
+</head>
+
+<body>
+
+    <h1>Registered Users</h1>
+
+    {% for user in users %}
+
+        <p>User ID: {{ user["id"] }}</p>
+
+        <p>Name: {{ user["full_name"] }}</p>
+
+        <p>Email: {{ user["email"] }}</p>
+
+        <p>Role: {{ user["role"] }}</p>
+
+        <hr>
+
+    {% else %}
+
+        <p>No users registered.</p>
+
+    {% endfor %}
+
+</body>
+</html>

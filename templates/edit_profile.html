@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile - CareerConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile') }}">My Profile</a>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <h1>Edit My Profile</h1>
+
+    <form method="POST" class="profile-card">
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               value="{{ profile['phone'] if profile else '' }}"
+               placeholder="Enter phone number">
+
+        <label>Education</label>
+
+        <textarea name="education"
+                  placeholder="Example: BSc MPCS, Kakatiya University">{{ profile['education'] if profile else '' }}</textarea>
+
+        <label>Technical Skills</label>
+
+        <textarea name="skills"
+                  placeholder="Python, HTML, CSS, JavaScript, React, SQL">{{ profile['skills'] if profile else '' }}</textarea>
+
+        <label>Projects</label>
+
+        <textarea name="projects"
+                  placeholder="Enter your projects">{{ profile['projects'] if profile else '' }}</textarea>
+
+        <label>Location</label>
+
+        <input type="text"
+               name="location"
+               value="{{ profile['location'] if profile else '' }}"
+               placeholder="Enter your location">
+
+        <label>About Me</label>
+
+        <textarea name="about"
+                  placeholder="Write something about yourself">{{ profile['about'] if profile else '' }}</textarea>
+
+        <button type="submit">
+            Save Profile
+        </button>
+
+        <a href="{{ url_for('profile') }}">
+            Cancel
+        </a>
+
+    </form>
+
+</main>
+
+</body>
+</html>
