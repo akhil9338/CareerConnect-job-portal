@@ -1,61 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CareerConnect - Find Your Dream Job</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
+
+    <!-- Header -->
     <header>
         <h2>CareerConnect</h2>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">Find Jobs</a>
-        <a href="#">Companies</a>
-        <a href="#">About</a>
-    </nav>
-<div>
-        <a href="#">Login</a>
-        <a href="#" class="Register">Register</a>
-</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/jobs">Find Jobs</a>
+            <a href="#companies">Companies</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div>
+            <a href="/login">Login</a>
+            <a href="/register" class="Register">Register</a>
+        </div>
     </header>
+
+    <!-- Hero Section -->
     <section class="hero">
+
         <h1>Find Your Dream Job Today</h1>
+
         <p>
             Discover thousands of job opportunities
             and build your career with us.
-
         </p>
-        <div class="search">
-            <input type="text" placeholder="Job title or skills">
-            <input type="text" placeholder="Location">
-            <button>Search Jobs</button>
 
-        </div>
+        <!-- Job Search Form -->
+        <form class="search" action="/jobs" method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Job title or skills">
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Location">
+
+            <button type="submit">Search Jobs</button>
+
+        </form>
 
     </section>
+
+    <!-- Latest Jobs -->
     <section class="jobs">
-        <h2>Latest Job opportunities</h2>
+
+        <h2>Latest Job Opportunities</h2>
+
         <div class="job-card">
+
             <h3>Python Developer</h3>
             <p>ABC Technologies</p>
             <p>Hyderabad</p>
-            <button>Apply Now</button>
- 
+
+            <a href="/jobs">
+                <button type="button">Apply Now</button>
+            </a>
 
         </div>
 
         <div class="job-card">
+
             <h3>Frontend Developer</h3>
             <p>XYZ Solutions</p>
             <p>Hyderabad</p>
-            <button>Apply Now</button>
+
+            <a href="/jobs">
+                <button type="button">Apply Now</button>
+            </a>
+
         </div>
 
     </section>
 
+    <!-- Companies Section -->
+    <section id="companies">
+        <h2>Companies</h2>
+        <p>Explore job opportunities from different companies.</p>
+        <a href="/jobs">Explore Jobs</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About CareerConnect</h2>
+        <p>
+            CareerConnect helps job seekers discover opportunities
+            and connect with employers.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CareerConnect. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>
