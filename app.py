@@ -1,4 +1,3 @@
-
 import os
 import sqlite3
 
@@ -35,13 +34,12 @@ DATABASE = os.path.join(
 # 3. Database connection
 def get_db_connection():
 
-    database_url = os.environ.get("DATABASE_URL")
 
 
-    
     os.makedirs(DATABASE_FOLDER, exist_ok=True)
 
     connection = sqlite3.connect(DATABASE)
+
     connection.row_factory = sqlite3.Row
 
     return connection
@@ -171,6 +169,7 @@ def home():
 
 
 # 6. Registration
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -182,44 +181,37 @@ def register():
         confirm_password = request.form.get("confirm_password", "")
         role_input = request.form.get("role", "").strip().lower()
 
-    allowed_roles = {
-    "seeker": "Job Seeker",
-    "employer": "Employer"
-    }
+        allowed_roles = {
+            "seeker": "Job Seeker",
+            "employer": "Employer"
+        }
 
-    if role_input not in allowed_roles:
-        flash("Invalid role selected!")
-        return redirect(url_for("register"))
+        if role_input not in allowed_roles:
+            flash("Invalid role selected!")
+            return redirect(url_for("register"))
 
-    role = allowed_roles[role_input]
+        role = allowed_roles[role_input]
 
-    if not all([
+        if not all([
             full_name, email, password,
             confirm_password, role
         ]):
-
             flash("Please fill in all fields!")
-
             return redirect(url_for("register"))
 
-    if password != confirm_password:
-
+        if password != confirm_password:
             flash("Passwords do not match!")
-
             return redirect(url_for("register"))
 
-    if len(password) < 8:
-
+        if len(password) < 8:
             flash("Password must contain at least 8 characters!")
-
             return redirect(url_for("register"))
 
-    password_hash = generate_password_hash(password)
+        password_hash = generate_password_hash(password)
 
-    connection = get_db_connection()
+        connection = get_db_connection()
 
-    try:
-
+        try:
             connection.execute("""
                 INSERT INTO users
                 (full_name, email, password_hash, role)
@@ -232,19 +224,14 @@ def register():
             ))
 
             connection.commit()
-
             flash("Registration successful! Please login.")
-
             return redirect(url_for("login"))
 
-    except sqlite3.IntegrityError:
-
+        except sqlite3.IntegrityError:
             flash("Email already registered!")
-
             return redirect(url_for("register"))
 
-    finally:
-
+        finally:
             connection.close()
 
     return render_template("register.html")
@@ -1762,8 +1749,8 @@ def test_db():
 
 
 # 13. Run application
+
+create_tables()
+
 if __name__ == "__main__":
-
-    create_tables()
-
     app.run(debug=True)
