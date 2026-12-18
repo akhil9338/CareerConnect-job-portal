@@ -36,14 +36,20 @@ DATABASE = os.path.join(
 # 3. Database connection
 def get_db_connection():
 
-    os.makedirs(DATABASE_FOLDER, exist_ok=True)
+    database_url = os.environ.get("DATABASE_URL")
 
-    connection = sqlite3.connect(DATABASE)
+    if database_url:
+        connection = psycopg.connect(
+            database_url,
+            row_factory=dict_row
+        )
+    else:
+        os.makedirs(DATABASE_FOLDER, exist_ok=True)
 
-    connection.row_factory = sqlite3.Row
+        connection = sqlite3.connect(DATABASE)
+        connection.row_factory = sqlite3.Row
 
     return connection
-
 
 # 4. Create database tables
 def create_tables():
