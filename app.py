@@ -1,8 +1,7 @@
 
 import os
 import sqlite3
-import psycopg
-from psycopg.rows import dict_row
+
 
 from flask import (
     Flask, render_template, request,
@@ -38,16 +37,12 @@ def get_db_connection():
 
     database_url = os.environ.get("DATABASE_URL")
 
-    if database_url:
-        connection = psycopg.connect(
-            database_url,
-            row_factory=dict_row
-        )
-    else:
-        os.makedirs(DATABASE_FOLDER, exist_ok=True)
 
-        connection = sqlite3.connect(DATABASE)
-        connection.row_factory = sqlite3.Row
+    
+    os.makedirs(DATABASE_FOLDER, exist_ok=True)
+
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
 
     return connection
 
